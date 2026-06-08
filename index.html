@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multitienda 1640 | Tienda Online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <button class="menu-btn">MENÚ</button>
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Multitienda 1640"></a>
+    <nav>
+      <a href="#catalogo">MUJER</a>
+      <a href="#catalogo">HOMBRE</a>
+      <a href="#catalogo">ACCESORIOS</a>
+      <a href="admin.html">ADMIN</a>
+      <button id="openCart">CARRITO <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <section class="hero" id="heroSection">
+    <div class="hero-image" id="heroImage"><div class="fashion-mark">MULTITIENDA 1640</div></div>
+    <div class="hero-copy">
+      <p id="announcementText">TIENDA ONLINE</p>
+      <h1 id="heroTitle">MODA PARA TODOS LOS DÍAS</h1>
+      <span id="heroSubtitle">Elegí talle, color y confirmá tu pedido por WhatsApp.</span>
+      <a href="#catalogo" id="heroButton">VER COLECCIÓN</a>
+    </div>
+  </section>
+
+  <section class="promo-strip" id="promoStrip"></section>
+
+  <main>
+    <section class="collection-head" id="catalogo">
+      <div>
+        <p>COLECCIÓN ONLINE</p>
+        <h2>Productos disponibles</h2>
+      </div>
+      <input id="search" placeholder="Buscar">
+    </section>
+
+    <div id="status" class="status">Cargando productos...</div>
+    <div class="filters" id="filters"></div>
+    <section class="products" id="products"></section>
+  </main>
+
+  <aside class="cart" id="cart">
+    <div class="cart-head">
+      <div><h2>Carrito</h2><p>Revisá tu pedido</p></div>
+      <button id="closeCart">CERRAR</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="customer">
+      <input id="clientName" placeholder="Nombre y apellido">
+      <input id="clientPhone" placeholder="Teléfono">
+      <input id="clientAddress" placeholder="Dirección o referencia">
+      <select id="delivery"><option>Retiro del local</option><option>Delivery</option></select>
+      <select id="payment"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta pendiente de conexión</option></select>
+    </div>
+
+    <div class="totals">
+      <div><span>Total</span><strong id="total">0 Gs</strong></div>
+      <div><span>Reserva 10%</span><strong id="reserve">0 Gs</strong></div>
+      <button id="checkout">FINALIZAR POR WHATSAPP</button>
+      <small>El pedido también queda registrado en el panel dueño.</small>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <footer>
+    <img src="assets/logo.png" alt="Logo">
+    <p>Multitienda 1640 — selección online</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Dueño | Multitienda 1640</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+  <header class="header">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Multitienda 1640"></a>
+    <nav>
+      <a href="index.html">VER TIENDA</a>
+      <button id="logout">SALIR</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="login-card" id="loginBox">
+      <p>ACCESO DUEÑO</p>
+      <h1>Panel real</h1>
+      <span>Ingresá con el email y contraseña creados en Supabase Auth.</span>
+      <input id="email" type="email" placeholder="Correo del dueño">
+      <input id="password" type="password" placeholder="Contraseña">
+      <button id="loginBtn">ENTRAR</button>
+      <small id="loginMsg"></small>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+      <div class="admin-top">
+        <div>
+          <p>PANEL DUEÑO</p>
+          <h1>Productos y pedidos reales</h1>
+          <span>Las fotos, productos y pedidos se guardan en Supabase.</span>
+        </div>
+        <div class="admin-actions-top">
+          <a href="index.html">VISTA PÚBLICA</a>
+          <button id="refreshData">ACTUALIZAR</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab active" data-tab="productsTab">PRODUCTOS</button>
+        <button class="tab" data-tab="storeTab">EDITAR TIENDA</button>
+        <button class="tab" data-tab="promosTab">OFERTAS / SORTEOS</button>
+        <button class="tab" data-tab="ordersTab">PEDIDOS</button>
+      </div>
+
+      <section id="productsTab">
+        <div class="admin-layout">
+          <form id="productForm" class="form-card">
+            <h2>Agregar / editar producto</h2>
+            <input type="hidden" id="editId">
+            <input type="hidden" id="currentImageUrl">
+
+            <label>Foto del producto</label>
+            <input id="photo" type="file" accept="image/*">
+            <div class="photo-preview" id="photoPreview">Sin foto</div>
+
+            <label>Nombre del producto</label>
+            <input id="name" required placeholder="Ej: Campera dama invierno">
+
+            <label>Código</label>
+            <input id="code" placeholder="Ej: 4217">
+
+            <label>Categoría</label>
+            <select id="category">
+              <option>Camperas</option><option>Conjuntos</option><option>Pantalones</option><option>Remeras</option>
+              <option>Abrigos</option><option>Calzados</option><option>Accesorios</option><option>Ofertas</option>
+            </select>
+
+            <label>Precio actual</label>
+            <input id="price" type="number" required placeholder="Ej: 120000">
+
+            <label>Precio anterior</label>
+            <input id="oldPrice" type="number" placeholder="Ej: 150000">
+
+            <label>Colores, separados por coma</label>
+            <input id="colors" placeholder="Negro, Bordó, Verde musgo, Marrón">
+
+            <label>Talles, separados por coma</label>
+            <input id="sizes" placeholder="P, M, G, GG, XL">
+
+            <label>Stock por talle</label>
+            <textarea id="stock" rows="5" placeholder="P:5&#10;M:8&#10;G:10&#10;GG:4&#10;XL:2"></textarea>
+
+            <label class="checkline"><input id="isActive" type="checkbox" checked> Producto visible en tienda</label>
+
+            <button class="save" type="submit">GUARDAR PRODUCTO</button>
+            <button class="cancel" id="cancelEdit" type="button">CANCELAR</button>
+            <small id="formMsg"></small>
+          </form>
+
+          <section class="list-card">
+            <h2>Productos cargados</h2>
+            <div id="adminList"></div>
+          </section>
+        </div>
+      </section>
+
+      
+      <section id="storeTab" class="hidden">
+        <div class="admin-layout">
+          <form id="heroForm" class="form-card">
+            <h2>Editar portada principal</h2>
+            <label>Título grande</label>
+            <input id="heroEditTitle" placeholder="Ej: MODA PARA TODOS LOS DÍAS">
+
+            <label>Texto debajo</label>
+            <textarea id="heroEditSubtitle" rows="3" placeholder="Texto de la portada"></textarea>
+
+            <label>Texto del botón</label>
+            <input id="heroEditButtonText" placeholder="Ej: VER COLECCIÓN">
+
+            <label>Link del botón</label>
+            <input id="heroEditButtonLink" placeholder="#catalogo">
+
+            <label>Imagen de portada opcional</label>
+            <input id="heroEditImage" type="file" accept="image/*">
+            <div class="photo-preview" id="heroEditPreview">Sin imagen</div>
+
+            <label class="checkline"><input id="heroEditActive" type="checkbox" checked> Mostrar portada</label>
+
+            <button class="save" type="submit">GUARDAR PORTADA</button>
+            <small id="heroMsg"></small>
+          </form>
+
+          <form id="announcementForm" class="form-card">
+            <h2>Editar texto superior</h2>
+            <label>Texto chico arriba de la portada</label>
+            <input id="announcementEditTitle" placeholder="Ej: NUEVA SELECCIÓN ONLINE">
+
+            <label>Descripción interna</label>
+            <textarea id="announcementEditSubtitle" rows="3" placeholder="Descripción"></textarea>
+
+            <label class="checkline"><input id="announcementEditActive" type="checkbox" checked> Mostrar texto</label>
+
+            <button class="save" type="submit">GUARDAR TEXTO</button>
+            <small id="announcementMsg"></small>
+          </form>
+        </div>
+      </section>
+
+      <section id="promosTab" class="hidden">
+        <div class="admin-layout">
+          <form id="promoForm" class="form-card">
+            <h2>Agregar oferta o sorteo</h2>
+            <input type="hidden" id="promoEditId">
+            <input type="hidden" id="promoCurrentImageUrl">
+
+            <label>Tipo</label>
+            <select id="promoType">
+              <option value="oferta">Oferta</option>
+              <option value="sorteo">Sorteo</option>
+              <option value="novedad">Novedad</option>
+              <option value="banner">Banner</option>
+            </select>
+
+            <label>Título</label>
+            <input id="promoTitle" required placeholder="Ej: 20% OFF en camperas">
+
+            <label>Descripción</label>
+            <textarea id="promoDescription" rows="4" placeholder="Ej: Solo por esta semana"></textarea>
+
+            <label>Texto del botón</label>
+            <input id="promoButtonText" placeholder="Ej: VER OFERTA">
+
+            <label>Link del botón</label>
+            <input id="promoButtonLink" placeholder="#catalogo">
+
+            <label>Imagen opcional</label>
+            <input id="promoImage" type="file" accept="image/*">
+            <div class="photo-preview" id="promoPreview">Sin imagen</div>
+
+            <label>Fecha inicio</label>
+            <input id="promoStart" type="date">
+
+            <label>Fecha fin</label>
+            <input id="promoEnd" type="date">
+
+            <label class="checkline"><input id="promoActive" type="checkbox" checked> Visible en tienda</label>
+
+            <button class="save" type="submit">GUARDAR OFERTA / SORTEO</button>
+            <button class="cancel" id="promoCancel" type="button">CANCELAR</button>
+            <small id="promoMsg"></small>
+          </form>
+
+          <section class="list-card">
+            <h2>Ofertas y sorteos cargados</h2>
+            <div id="promosList"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="ordersTab" class="hidden">
+        <section class="list-card full">
+          <h2>Pedidos recibidos</h2>
+          <div id="ordersList"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
